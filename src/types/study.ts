@@ -69,7 +69,7 @@ export interface Deck {
   id: string;
   title: string;
   shortTitle: string;
-  subject: 'geography' | 'history' | 'custom';
+  subject: 'technology' | 'geography' | 'history' | 'custom';
   gradeLabel: string;
   schoolYear: string;
   badgeText: string;

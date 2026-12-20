@@ -68,13 +68,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     cheatPct < 60
       ? {
           title:
-            deck.subject === 'geography'
-              ? 'Bước 1: Quét Phao Cứu Sinh & Số Liệu (15 phút)'
-              : 'Bước 1: Quét Phao Cứu Sinh & Mốc Năm (15 phút)',
+            deck.subject === 'technology'
+              ? 'Bước 1: Quét Phao Cứu Sinh & Từ Khóa (15 phút)'
+              : deck.subject === 'geography'
+                ? 'Bước 1: Quét Phao Cứu Sinh & Số Liệu (15 phút)'
+                : 'Bước 1: Quét Phao Cứu Sinh & Mốc Năm (15 phút)',
           subtitle:
-            deck.subject === 'geography'
-              ? 'Chưa học gì thì ĐỪNG làm đề ngay! Quét nhanh Bảng số liệu & 12 thẻ Địa Lí cốt lõi trước đã.'
-              : 'Chưa học gì thì ĐỪNG làm đề ngay! Quét nhanh Dòng thời gian 1940–1991 và 9 thẻ cốt lõi trước đã.',
+            deck.subject === 'technology'
+              ? 'Chưa học gì thì ĐỪNG làm đề ngay! Quét nhanh Bảng từ khóa & đáp án OLM trước đã.'
+              : deck.subject === 'geography'
+                ? 'Chưa học gì thì ĐỪNG làm đề ngay! Quét nhanh Bảng số liệu & 12 thẻ Địa Lí cốt lõi trước đã.'
+                : 'Chưa học gì thì ĐỪNG làm đề ngay! Quét nhanh Dòng thời gian 1940–1991 và 9 thẻ cốt lõi trước đã.',
           tab: 'cheatsheet',
         }
       : mcqPct < 80

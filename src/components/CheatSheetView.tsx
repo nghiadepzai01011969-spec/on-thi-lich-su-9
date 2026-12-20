@@ -62,9 +62,11 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({
           <div>
             <h1 className="text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-amber-500" />
-              {deck.subject === 'geography'
-                ? 'Phao Cứu Sinh & Số Liệu Địa Lí Cốt Lõi'
-                : 'Phao Cứu Sinh & Bảng Mốc Lịch Sử Cốt Lõi'}
+              {deck.subject === 'technology'
+                ? 'Phao Cứu Sinh & Từ Khóa Công Nghệ 9'
+                : deck.subject === 'geography'
+                  ? 'Phao Cứu Sinh & Số Liệu Địa Lí Cốt Lõi'
+                  : 'Phao Cứu Sinh & Bảng Mốc Lịch Sử Cốt Lõi'}
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
               Đã thuộc <strong className="text-emerald-500">{knownCount}/{deck.cheatSheet.length}</strong> mục ({pct}%). Bật chế độ <strong>Che đáp án để tự dò bài</strong> để thuộc nhanh {deck.mcqs.length} câu trắc nghiệm trong 10 phút!
@@ -98,12 +100,16 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({
               >
                 <CalendarClock className="w-4 h-4" />
                 {showTimeline
-                  ? deck.subject === 'geography'
-                    ? 'Ẩn Bảng Số Liệu'
-                    : 'Ẩn Dòng Thời Gian'
-                  : deck.subject === 'geography'
-                    ? 'Bảng Số Liệu & Địa Danh'
-                    : 'Dòng Thời Gian 1940–1991'}
+                  ? deck.subject === 'technology'
+                    ? 'Ẩn Bảng Từ Khóa'
+                    : deck.subject === 'geography'
+                      ? 'Ẩn Bảng Số Liệu'
+                      : 'Ẩn Dòng Thời Gian'
+                  : deck.subject === 'technology'
+                    ? 'Bảng Từ Khóa'
+                    : deck.subject === 'geography'
+                      ? 'Bảng Số Liệu & Địa Danh'
+                      : 'Dòng Thời Gian 1940–1991'}
               </button>
             )}
 
@@ -134,9 +140,11 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={
-                deck.subject === 'geography'
-                  ? 'Tìm nhanh số liệu, địa danh (VD: 14,9, Quảng Ninh, sông Đà, a-pa-tit)...'
-                  : 'Tìm nhanh mốc năm, sự kiện, nhân vật (VD: 1957, Việt Minh, Mác-san)...'
+                deck.subject === 'technology'
+                  ? 'Tìm nhanh từ khóa (VD: cây nghề, 3 bước, FDI, Cao đẳng)...'
+                  : deck.subject === 'geography'
+                    ? 'Tìm nhanh số liệu, địa danh (VD: 14,9, Quảng Ninh, sông Đà, a-pa-tit)...'
+                    : 'Tìm nhanh mốc năm, sự kiện, nhân vật (VD: 1957, Việt Minh, Mác-san)...'
               }
               className="w-full pl-9 pr-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
             />
@@ -257,9 +265,11 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({
                   <div className="flex-1 text-xs leading-relaxed text-slate-100">
                     {hideEvent ? (
                       <span className="inline-block px-2.5 py-1 rounded-lg bg-indigo-500/25 border border-dashed border-sky-400 text-sky-200 font-semibold">
-                        {deck.subject === 'geography'
-                          ? '🙈 Mục này gắn với kiến thức nào? (Bấm soi)'
-                          : '🙈 Sự kiện nào xảy ra vào mốc này? (Bấm soi)'}
+                        {deck.subject === 'technology'
+                          ? '🙈 Từ khóa này gắn với ý nào? (Bấm soi)'
+                          : deck.subject === 'geography'
+                            ? '🙈 Mục này gắn với kiến thức nào? (Bấm soi)'
+                            : '🙈 Sự kiện nào xảy ra vào mốc này? (Bấm soi)'}
                       </span>
                     ) : (
                       <RichText text={m.event} />

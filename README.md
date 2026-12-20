@@ -4,9 +4,10 @@ Web ôn tập cuối kì I **Môn Lịch Sử và Địa Lí 9 (Năm học 2026�
 
 🌐 **Demo trực tiếp (GitHub Pages):** https://nghiadepzai01011969-spec.github.io/on-thi-lich-su-9/
 
-## 2 Bộ Đề Tích Hợp Sẵn (Chuyển 1-click trên thanh công cụ)
-1. **Phần Địa Lí 9 (Mặc định):** **30 câu trắc nghiệm + 3 câu tự luận** (Dân cư & Nông – Lâm – Thủy sản, Công nghiệp & Dịch vụ VN, Trung du & miền núi Bắc Bộ, Đồng bằng sông Hồng) kèm **Bảng Số Liệu & Địa Danh Cấp Tốc** và 12 thẻ Phao Cứu Sinh.
-2. **Phần Lịch Sử 9:** **18 câu trắc nghiệm + 3 câu tự luận** (Cách mạng tháng Tám 1945, Chiến tranh lạnh 1947–1989, Liên Xô & Đông Âu, Tây Âu 1945–1950) kèm **Dòng Thời Gian 1940–1991** và 9 thẻ Phao Cứu Sinh.
+## 3 Bộ Đề Tích Hợp Sẵn (Chuyển 1-click trên thanh công cụ)
+1. **Công Nghệ 9 (Định hướng nghề nghiệp — Mặc định):** **20 câu trắc nghiệm tự soạn bám sát đề cương + 8 câu tự luận** có Rubric, **Bảng Từ Khóa Cấp Tốc** và **5 thẻ bảng đáp án OLM** trong Phao Cứu Sinh (tài liệu gốc phần trắc nghiệm chỉ có chữ cái đáp án).
+2. **Phần Địa Lí 9:** **30 câu trắc nghiệm + 3 câu tự luận** (Dân cư & Nông – Lâm – Thủy sản, Công nghiệp & Dịch vụ VN, Trung du & miền núi Bắc Bộ, Đồng bằng sông Hồng) kèm **Bảng Số Liệu & Địa Danh Cấp Tốc** và 12 thẻ Phao Cứu Sinh.
+3. **Phần Lịch Sử 9:** **18 câu trắc nghiệm + 3 câu tự luận** (Cách mạng tháng Tám 1945, Chiến tranh lạnh 1947–1989, Liên Xô & Đông Âu, Tây Âu 1945–1950) kèm **Dòng Thời Gian 1940–1991** và 9 thẻ Phao Cứu Sinh.
 
 ## Tính năng chính
 - **Lộ trình cấp tốc 90 phút (SOS Dashboard):** Đồng hồ đếm ngược tới giờ thi, dự đoán điểm hiện tại, lộ trình 4 chặng và bản đồ lỗ hổng kiến thức theo chuyên đề.

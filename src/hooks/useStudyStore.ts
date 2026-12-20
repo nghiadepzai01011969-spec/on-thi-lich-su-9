@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { GEOGRAPHY_DECK } from '../data/geographyDeck';
 import { HISTORY_DECK } from '../data/historyDeck';
+import { TECHNOLOGY_DECK } from '../data/technologyDeck';
 import type {
   Deck,
   DeckProgressStore,
@@ -33,7 +34,7 @@ export function createEmptyDeckProgress(): DeckProgressStore {
 
 function getDefaultState(): GlobalStudyState {
   return {
-    activeDeckId: GEOGRAPHY_DECK.id,
+    activeDeckId: TECHNOLOGY_DECK.id,
     customDecks: [],
     progressByDeck: {},
     xp: 0,
@@ -83,12 +84,12 @@ export function useStudyStore() {
   }, [state.theme]);
 
   const allDecks: Deck[] = useMemo(
-    () => [GEOGRAPHY_DECK, HISTORY_DECK, ...state.customDecks],
+    () => [TECHNOLOGY_DECK, GEOGRAPHY_DECK, HISTORY_DECK, ...state.customDecks],
     [state.customDecks],
   );
 
   const activeDeck: Deck = useMemo(
-    () => allDecks.find((d) => d.id === state.activeDeckId) ?? GEOGRAPHY_DECK,
+    () => allDecks.find((d) => d.id === state.activeDeckId) ?? TECHNOLOGY_DECK,
     [allDecks, state.activeDeckId],
   );
 
@@ -385,7 +386,7 @@ export function useStudyStore() {
   const deleteCustomDeck = (deckId: string) => {
     setState((prev) => {
       const remaining = prev.customDecks.filter((d) => d.id !== deckId);
-      const nextActive = prev.activeDeckId === deckId ? GEOGRAPHY_DECK.id : prev.activeDeckId;
+      const nextActive = prev.activeDeckId === deckId ? TECHNOLOGY_DECK.id : prev.activeDeckId;
       return {
         ...prev,
         customDecks: remaining,
