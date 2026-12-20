@@ -60,7 +60,7 @@ export interface CheatSheetItem {
 export interface TimelineMilestone {
   id: string;
   date: string;
-  region: 'Việt Nam' | 'Thế giới';
+  region: string;
   event: string;
   questionRef: string;
 }
@@ -69,7 +69,7 @@ export interface Deck {
   id: string;
   title: string;
   shortTitle: string;
-  subject: 'history' | 'custom';
+  subject: 'geography' | 'history' | 'custom';
   gradeLabel: string;
   schoolYear: string;
   badgeText: string;
@@ -80,6 +80,10 @@ export interface Deck {
   essays: EssayQuestion[];
   cheatSheet: CheatSheetItem[];
   timeline?: TimelineMilestone[];
+  quickBoardTitle?: string;
+  quickBoardSubtitle?: string;
+  quickBoardHideLeftLabel?: string;
+  quickBoardHideRightLabel?: string;
   isBuiltIn?: boolean;
 }
 

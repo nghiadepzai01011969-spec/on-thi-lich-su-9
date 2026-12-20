@@ -4,6 +4,7 @@ import {
   Clock,
   Flame,
   FolderPlus,
+  Globe2,
   Moon,
   ScrollText,
   Sparkles,
@@ -120,7 +121,9 @@ export const TopBar: React.FC<TopBarProps> = ({
           <div className="flex items-center gap-1.5 min-w-0">
             <div className="relative flex items-center min-w-0">
               <span className="pointer-events-none absolute left-2.5 text-indigo-500">
-                {activeDeck.subject === 'history' ? (
+                {activeDeck.subject === 'geography' ? (
+                  <Globe2 className="w-4 h-4" />
+                ) : activeDeck.subject === 'history' ? (
                   <ScrollText className="w-4 h-4" />
                 ) : (
                   <BookOpen className="w-4 h-4" />

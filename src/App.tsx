@@ -111,7 +111,7 @@ export function App() {
     {
       id: 'cheatsheet',
       label: 'Phao Cứu Sinh',
-      sub: 'Timeline 1940–1991',
+      sub: store.activeDeck.subject === 'geography' ? 'Số liệu & Địa danh' : 'Timeline 1940–1991',
       icon: FileText,
       badge: `${store.analytics.knownCheat}/${store.analytics.totalCheat}`,
       badgeTone: 'indigo',

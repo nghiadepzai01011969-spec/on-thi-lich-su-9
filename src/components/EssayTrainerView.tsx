@@ -44,7 +44,7 @@ export const EssayTrainerView: React.FC<EssayTrainerViewProps> = ({
           Bộ đề này hiện chỉ có câu Trắc nghiệm
         </h2>
         <p className="text-xs text-slate-500">
-          Chuyển sang bộ đề <strong>Lịch Sử & Địa Lí 9</strong> để luyện phần Tự luận & Biểu điểm (Câu 19–21)!
+          Chuyển sang bộ đề <strong>Địa Lí 9 (Câu 1–3)</strong> hoặc <strong>Lịch Sử 9 (Câu 19–21)</strong> để luyện phần Tự luận & Biểu điểm!
         </p>
       </div>
     );

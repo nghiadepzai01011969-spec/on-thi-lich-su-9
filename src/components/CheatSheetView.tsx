@@ -62,10 +62,12 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({
           <div>
             <h1 className="text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-amber-500" />
-              Phao Cứu Sinh & Bảng Mốc Lịch Sử Cốt Lõi
+              {deck.subject === 'geography'
+                ? 'Phao Cứu Sinh & Số Liệu Địa Lí Cốt Lõi'
+                : 'Phao Cứu Sinh & Bảng Mốc Lịch Sử Cốt Lõi'}
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Đã thuộc <strong className="text-emerald-500">{knownCount}/{deck.cheatSheet.length}</strong> mục ({pct}%). Bật chế độ <strong>Che đáp án để tự dò bài</strong> để thuộc nhanh 18 câu trắc nghiệm trong 10 phút!
+              Đã thuộc <strong className="text-emerald-500">{knownCount}/{deck.cheatSheet.length}</strong> mục ({pct}%). Bật chế độ <strong>Che đáp án để tự dò bài</strong> để thuộc nhanh {deck.mcqs.length} câu trắc nghiệm trong 10 phút!
             </p>
           </div>
 
@@ -95,7 +97,13 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({
                 }`}
               >
                 <CalendarClock className="w-4 h-4" />
-                {showTimeline ? 'Ẩn Dòng Thời Gian' : 'Dòng Thời Gian 1940–1991'}
+                {showTimeline
+                  ? deck.subject === 'geography'
+                    ? 'Ẩn Bảng Số Liệu'
+                    : 'Ẩn Dòng Thời Gian'
+                  : deck.subject === 'geography'
+                    ? 'Bảng Số Liệu & Địa Danh'
+                    : 'Dòng Thời Gian 1940–1991'}
               </button>
             )}
 
@@ -125,7 +133,11 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Tìm nhanh mốc năm, sự kiện, nhân vật (VD: 1957, Việt Minh, Mác-san)..."
+              placeholder={
+                deck.subject === 'geography'
+                  ? 'Tìm nhanh số liệu, địa danh (VD: 14,9, Quảng Ninh, sông Đà, a-pa-tit)...'
+                  : 'Tìm nhanh mốc năm, sự kiện, nhân vật (VD: 1957, Việt Minh, Mác-san)...'
+              }
               className="w-full pl-9 pr-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
             />
           </div>
@@ -174,18 +186,19 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({
             <div>
               <h2 className="text-sm sm:text-base font-extrabold flex items-center gap-2">
                 <CalendarClock className="w-4 h-4 text-sky-400" />
-                Dòng Thời Gian Cấp Tốc 1940 – 1991 (Đọc 1 lượt quét sạch 18 câu trắc nghiệm!)
+                {deck.quickBoardTitle ?? 'Dòng Thời Gian Cấp Tốc 1940 – 1991'}
               </h2>
               <p className="text-[11px] text-slate-300 mt-0.5">
-                Thử bật <strong>Che mốc năm</strong> hoặc <strong>Che sự kiện</strong> rồi bấm từng dòng để tự dò trí nhớ!
+                {deck.quickBoardSubtitle ??
+                  'Thử bật "Che mốc năm" hoặc "Che sự kiện" rồi bấm từng dòng để tự dò trí nhớ!'}
               </p>
             </div>
             <div className="no-print flex flex-wrap gap-1.5">
               {(
                 [
                   ['none', 'Hiện tất cả'],
-                  ['dates', 'Che mốc năm'],
-                  ['events', 'Che sự kiện'],
+                  ['dates', deck.quickBoardHideLeftLabel ?? 'Che mốc năm'],
+                  ['events', deck.quickBoardHideRightLabel ?? 'Che sự kiện'],
                 ] as const
               ).map(([m, lbl]) => (
                 <button
@@ -223,14 +236,18 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({
                     timelineQuizMode !== 'none' ? 'cursor-pointer hover:bg-white/10' : ''
                   }`}
                 >
-                  <div className="shrink-0 w-24 text-center">
+                  <div className="shrink-0 w-28 text-center">
                     <div
-                      className={`px-2 py-1 rounded-lg font-mono text-[11px] font-extrabold ${
+                      className={`px-2 py-1 rounded-lg font-mono text-[11px] font-extrabold leading-tight ${
                         hideDate
                           ? 'bg-indigo-500/30 border border-dashed border-sky-400 text-sky-200'
-                          : m.region === 'Việt Nam'
+                          : m.region === 'Việt Nam' || m.region === 'Số liệu'
                             ? 'bg-rose-500/20 text-rose-300 border border-rose-400/30'
-                            : 'bg-sky-500/20 text-sky-300 border border-sky-400/30'
+                            : m.region === 'ĐBSH'
+                              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
+                              : m.region === 'TDMN Bắc Bộ'
+                                ? 'bg-amber-500/20 text-amber-300 border border-amber-400/30'
+                                : 'bg-sky-500/20 text-sky-300 border border-sky-400/30'
                       }`}
                     >
                       {hideDate ? '??? (Soi)' : m.date}
@@ -240,7 +257,9 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({
                   <div className="flex-1 text-xs leading-relaxed text-slate-100">
                     {hideEvent ? (
                       <span className="inline-block px-2.5 py-1 rounded-lg bg-indigo-500/25 border border-dashed border-sky-400 text-sky-200 font-semibold">
-                        🙈 Sự kiện nào xảy ra vào mốc này? (Bấm soi)
+                        {deck.subject === 'geography'
+                          ? '🙈 Mục này gắn với kiến thức nào? (Bấm soi)'
+                          : '🙈 Sự kiện nào xảy ra vào mốc này? (Bấm soi)'}
                       </span>
                     ) : (
                       <RichText text={m.event} />

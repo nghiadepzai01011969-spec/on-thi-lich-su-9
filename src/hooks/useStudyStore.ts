@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { GEOGRAPHY_DECK } from '../data/geographyDeck';
 import { HISTORY_DECK } from '../data/historyDeck';
 import type {
   Deck,
@@ -9,7 +10,7 @@ import type {
   QuestionProgress,
 } from '../types/study';
 
-const STORAGE_KEY = 'captoc_edu_lichsu9_v2';
+const STORAGE_KEY = 'captoc_edu_sudi9_v3';
 
 function getDefaultTomorrowExamISO(): string {
   const d = new Date();
@@ -32,7 +33,7 @@ export function createEmptyDeckProgress(): DeckProgressStore {
 
 function getDefaultState(): GlobalStudyState {
   return {
-    activeDeckId: HISTORY_DECK.id,
+    activeDeckId: GEOGRAPHY_DECK.id,
     customDecks: [],
     progressByDeck: {},
     xp: 0,
@@ -82,12 +83,12 @@ export function useStudyStore() {
   }, [state.theme]);
 
   const allDecks: Deck[] = useMemo(
-    () => [HISTORY_DECK, ...state.customDecks],
+    () => [GEOGRAPHY_DECK, HISTORY_DECK, ...state.customDecks],
     [state.customDecks],
   );
 
   const activeDeck: Deck = useMemo(
-    () => allDecks.find((d) => d.id === state.activeDeckId) ?? HISTORY_DECK,
+    () => allDecks.find((d) => d.id === state.activeDeckId) ?? GEOGRAPHY_DECK,
     [allDecks, state.activeDeckId],
   );
 
@@ -384,7 +385,7 @@ export function useStudyStore() {
   const deleteCustomDeck = (deckId: string) => {
     setState((prev) => {
       const remaining = prev.customDecks.filter((d) => d.id !== deckId);
-      const nextActive = prev.activeDeckId === deckId ? HISTORY_DECK.id : prev.activeDeckId;
+      const nextActive = prev.activeDeckId === deckId ? GEOGRAPHY_DECK.id : prev.activeDeckId;
       return {
         ...prev,
         customDecks: remaining,

@@ -3,7 +3,7 @@ import type { Deck } from '../types/study';
 export const HISTORY_DECK: Deck = {
   id: 'history-9-pdf',
   title: 'ÔN TẬP CUỐI KÌ I — MÔN LỊCH SỬ VÀ ĐỊA LÍ 9',
-  shortTitle: 'Lịch Sử & Địa Lí 9',
+  shortTitle: 'Lịch Sử 9',
   subject: 'history',
   gradeLabel: 'Lớp 9 • Chế độ Mai Thi Chưa Học Gì',
   schoolYear: 'NĂM HỌC 2026–2027',
@@ -17,6 +17,11 @@ export const HISTORY_DECK: Deck = {
     'Liên Xô & Đông Âu',
     'Tây Âu (1945–1950)',
   ],
+  quickBoardTitle: 'Dòng Thời Gian Cấp Tốc 1940 – 1991 (Đọc 1 lượt quét sạch 18 câu trắc nghiệm!)',
+  quickBoardSubtitle:
+    'Thử bật "Che mốc năm" hoặc "Che sự kiện" rồi bấm từng dòng để tự dò trí nhớ!',
+  quickBoardHideLeftLabel: 'Che mốc năm',
+  quickBoardHideRightLabel: 'Che sự kiện',
   isBuiltIn: true,
   mcqs: [
     {
